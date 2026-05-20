@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta property="og:title" content="Incidència #2 pantalla">
+  <meta property="og:description" content="la pantalla ya fue arreglada">
+
+  <title>Gestió d'Incidències</title>
+  <link href="./test_files/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./test_files/bootstrap-icons.css">
+  <style>
+    main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-primary px-4" role="navigation" aria-label="Navegació principal">
+  <a class="navbar-brand" href="http://grup13.daw.inspedralbes.cat/proyecto_final/php/index.php">
+    <i class="bi bi-building me-2" aria-hidden="true"></i>Institut Pedralbes
+  </a>
+</nav>
+
+<script src="./test_files/bootstrap.bundle.min.js"></script>
+
+<main>
+
+<h1>Afegir Actuació</h1>
+<p>Incidència #2 — pantalla</p>
+
+<h2 class="mb-3">Actuacions realitzades</h2>
+<div class="table-responsive mb-4">
+  <table class="table table-bordered table-hover align-middle">
+    <caption>Historial d'actuacions de la incidència #2</caption>
+    <thead class="table-primary">
+      <tr>
+        <th scope="col">Data</th>
+        <th scope="col">Descripció</th>
+        <th scope="col">Temps (min)</th>
+        <th scope="col">Visible</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>15/05/2026 13:06</td>
+        <td>la pantalla ya fue arreglada</td>
+        <td>10</td>
+        <td>Sí</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="mb-3">Nova actuació</h2>
+<form method="POST" action="http://grup13.daw.inspedralbes.cat/proyecto_final/php/actuacion.php?id=2" onsubmit="return validar()" novalidate>
+
+  <div class="mb-3">
+    <label for="descripcion" class="form-label">Descripció *</label>
+    <textarea id="descripcion" name="descripcion" class="form-control" rows="5" aria-required="true" aria-describedby="comptador"></textarea>
+    <small id="comptador" class="form-text text-muted">0 caràcters (mínim 20)</small>
+  </div>
+
+  <div class="mb-3">
+    <label for="tiempo" class="form-label">Temps (minuts) *</label>
+    <select id="tiempo" name="tiempo" class="form-control" aria-required="true">
+      <option value=""> Selecciona el temps </option>
+      <option value="5">5 min</option>
+      <option value="10">10 min</option>
+      <option value="15">15 min</option>
+      <option value="20">20 min</option>
+      <option value="25">25 min</option>
+      <option value="30">30 min</option>
+      <option value="35">35 min</option>
+      <option value="40">40 min</option>
+      <option value="45">45 min</option>
+      <option value="50">50 min</option>
+      <option value="55">55 min</option>
+      <option value="60">60 min</option>
+    </select>
+  </div>
+
+  <div class="mb-3 form-check">
+    <input type="checkbox" id="visible" name="visible" class="form-check-input">
+    <label for="visible" class="form-check-label">Visible per l'usuari</label>
+  </div>
+
+  <div id="error-js" class="alert alert-danger" role="alert" style="display:none"></div>
+
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>
+
+<a href="http://grup13.daw.inspedralbes.cat/proyecto_final/php/index.php" class="btn btn-secondary mt-2">Tornar</a>
+
+</main>
+
+<script>
+document.getElementById('descripcion').addEventListener('input', function() {
+  var total = this.value.length;
+  var comptador = document.getElementById('comptador');
+  comptador.innerText = total + ' caràcters (mínim 20)';
+  comptador.style.color = total >= 20 ? 'green' : 'red';
+});
+
+function validar() {
+  var descripcion = document.getElementById('descripcion').value;
+  var tiempo = document.getElementById('tiempo').value;
+  var error = document.getElementById('error-js');
+  if (descripcion.length < 20) {
+    error.innerText = 'La descripció ha de tenir almenys 20 caràcters.';
+    error.style.display = 'block';
+    return false;
+  }
+  if (tiempo == '' || tiempo <= 0) {
+    error.innerText = "Has d'introduir el temps en minuts.";
+    error.style.display = 'block';
+    return false;
+  }
+  return true;
+}
+</script>
+
+<footer class="bg-white border-top mt-5 py-3">
+  <div class="text-center py-3 text-muted">
+    © 2026 Institut Pedralbes
+  </div>
+</footer>
+
+</body>
+</html>
